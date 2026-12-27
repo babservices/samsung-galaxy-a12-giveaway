@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samsung Galaxy A12 Giveaway | BABSERVICES ZA</title>
+  <style>
+    :root {
+      --bg-dark: #061321;
+      --bg-card: #0c2238;
+      --bg-card-alt: #102c47;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --whatsapp: #25d366;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e3a5f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: radial-gradient(circle at top, #0d2b49 0%, var(--bg-dark) 60%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 28px 16px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    header h1 span {
+      color: var(--accent);
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Countdown */
+    .countdown-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 24px auto 32px;
+      max-width: 680px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .countdown-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .time-box {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 8px;
+    }
+
+    .time-box .num {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .time-box .lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    /* Poster */
+    .poster-wrap {
+      text-align: center;
+    }
+
+    .poster-wrap img {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px var(--accent-glow);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .entry-banner {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .entry-banner .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .entry-banner .sub {
+      font-size: 0.9rem;
+      color: #e0f2fe;
+      margin-top: 2px;
+    }
+
+    /* Specs List */
+    .specs-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .specs-list li {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .specs-list .spec-key {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .specs-list .spec-val {
+      color: #fff;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Payment Section */
+    .section-space {
+      margin-top: 28px;
+    }
+
+    .bank-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .bank-row {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .bank-row .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .bank-row .value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #061321;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 20px;
+      background: var(--whatsapp);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 16px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .whatsapp-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--bg-dark);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Official Giveaway</div>
+      <h1>Samsung Galaxy <span>A12</span> Giveaway</h1>
+      <p>Enter for your chance to win a used Samsung Galaxy A12 (Blue) in great working condition, complete with a rugged protective case. Giveaway closes <strong>30 January 2027</strong>.</p>
+    </header>
+
+    <!-- Countdown Timer -->
+    <div class="countdown-card">
+      <div class="countdown-label" id="countdown-title">Giveaway Ends In</div>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="num" id="days">--</div>
+          <div class="lbl">Days</div>
+        </div>
+        <div class="time-box">
+          <div class="num" id="hours">--</div>
+          <div class="lbl">Hours</div>
+        </div>
+        <div class="time-box">
+          <div class="num" id="minutes">--</div>
+          <div class="lbl">Minutes</div>
+        </div>
+        <div class="time-box">
+          <div class="num" id="seconds">--</div>
+          <div class="lbl">Seconds</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content: Poster + Specs -->
+    <div class="main-grid">
+      <div class="card poster-wrap">
+        <img src="1798384969801.jpg" alt="Samsung Galaxy A12 Giveaway Poster" />
+        <div class="entry-banner">
+          <div class="price">Entry: R50</div>
+          <div class="sub">Closes 30 January 2027 • Open to All Networks</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Device Specifications</h2>
+        <ul class="specs-list">
+          <li><span class="spec-key">Device</span><span class="spec-val">Used Samsung Galaxy A12</span></li>
+          <li><span class="spec-key">Model</span><span class="spec-val">SM-A125F/DS</span></li>
+          <li><span class="spec-key">Color</span><span class="spec-val">Blue</span></li>
+          <li><span class="spec-key">Storage</span><span class="spec-val">63 GB / 64 GB</span></li>
+          <li><span class="spec-key">RAM</span><span class="spec-val">4 GB</span></li>
+          <li><span class="spec-key">Display</span><span class="spec-val">6.5" HD+ Infinity-V</span></li>
+          <li><span class="spec-key">Rear Camera</span><span class="spec-val">48MP Quad Rear</span></li>
+          <li><span class="spec-key">Front Camera</span><span class="spec-val">8MP Front</span></li>
+          <li><span class="spec-key">Battery</span><span class="spec-val">5000 mAh (100% Health)</span></li>
+          <li><span class="spec-key">SIM / Expansion</span><span class="spec-val">Dual SIM | microSD Slot</span></li>
+          <li><span class="spec-key">Network Status</span><span class="spec-val">Unlocked (MTN / Telkom / Vodacom / Cell C)</span></li>
+          <li><span class="spec-key">Account Lock</span><span class="spec-val">No Samsung Account Added</span></li>
+          <li><span class="spec-key">Biometrics</span><span class="spec-val">Fingerprint &amp; Face Recognition</span></li>
+          <li><span class="spec-key">Extra Included</span><span class="spec-val">Rugged Protective Case</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- How to Enter -->
+    <div class="card section-space">
+      <h2>How to Enter</h2>
+      <div class="steps-grid">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <h3>Make Your Payment</h3>
+          <p>Pay the <strong>R50</strong> entry fee into the bank account listed below via EFT or deposit.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <h3>Use the Right Reference</h3>
+          <p>Use <strong>Your Name and Surname</strong> as your payment reference so your entry can be verified.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <h3>Send Proof of Payment</h3>
+          <p>Send your proof of payment to WhatsApp <strong>079 594 4886</strong> to confirm your entry.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banking Details -->
+    <div class="card section-space">
+      <h2>Payment &amp; Entry Details</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">Use the details below to complete your <strong>R50</strong> entry payment.</p>
+
+      <div class="bank-grid">
+        <div class="bank-row">
+          <div>
+            <div class="label">Account Holder</div>
+            <div class="value" id="acc-holder">BABSERVICES ZA</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('acc-holder', this)">Copy</button>
+        </div>
+
+        <div class="bank-row">
+          <div>
+            <div class="label">Account Number</div>
+            <div class="value" id="acc-num">2621873479</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('acc-num', this)">Copy</button>
+        </div>
+
+        <div class="bank-row">
+          <div>
+            <div class="label">Branch Code</div>
+            <div class="value" id="branch-code">470010</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('branch-code', this)">Copy</button>
+        </div>
+
+        <div class="bank-row">
+          <div>
+            <div class="label">Entry Amount</div>
+            <div class="value" id="entry-fee">R50</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('entry-fee', this)">Copy</button>
+        </div>
+
+        <div class="bank-row">
+          <div>
+            <div class="label">Reference</div>
+            <div class="value">Your Name and Surname (send proof of payment to WhatsApp 079 594 4886)</div>
+          </div>
+        </div>
+      </div>
+
+      <a
+        class="whatsapp-btn"
+        href="https://wa.me/27795944886?text=Hi%2C%20here%20is%20my%20proof%20of%20payment%20for%20the%20Samsung%20Galaxy%20A12%20Giveaway%20(R50)."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Send Proof of Payment on WhatsApp (079 594 4886)
+      </a>
+    </div>
+
+    <footer>
+      <p>Hosted by <strong>BABSERVICES ZA</strong> &bull; Giveaway closes <strong>30 January 2027</strong> &bull; WhatsApp: 079 594 4886</p>
+    </footer>
+  </div>
+
+  <script>
+    // Countdown Timer to 30 January 2027 20:59:59 SAST (UTC+2)
+    const endDate = new Date("2027-01-30T20:59:59+02:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = endDate - now;
+
+      if (distance <= 0) {
+        document.getElementById("countdown-title").textContent = "This Giveaway Has Ended";
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Copy to clipboard helper
+    function copyText(elementId, button) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = button.textContent;
+        button.textContent = "Copied!";
+        setTimeout(() => {
+          button.textContent = original;
+        }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
